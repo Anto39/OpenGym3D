@@ -1,0 +1,11 @@
+node_modules/
+.DS_Store
+.env*
+*.log
+*.mp4
+*.mov
+*.webm
+*.blend
+*.fbx
+*.glb
+private/

@@ -1,0 +1,540 @@
+@font-face {
+  font-family: Geist;
+  src: url('geist.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  --ink: #1c1c1c;
+  --muted: #646464;
+  --line: #dedede;
+  --soft: #f3f3f3;
+  --shadow: 0 1px 3px #0000000a, 0 1px 1px #00000008;
+  --radius: 12px;
+  font:
+    14px Geist,
+    system-ui,
+    sans-serif;
+  color: var(--ink);
+  accent-color: var(--ink);
+  background: radial-gradient(#00000012 1px, transparent 1.1px) center / 20px
+    20px #fafafa;
+}
+
+* {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
+body {
+  width: min(1120px, 92%);
+  margin: 0 auto;
+  -webkit-font-smoothing: antialiased;
+}
+header,
+footer,
+.choice,
+.player,
+nav,
+button,
+.exercise-name,
+#tools,
+.actions {
+  display: flex;
+  align-items: center;
+}
+header {
+  gap: 14px;
+  padding: 24px 0;
+}
+h1 {
+  margin: 0 auto 0 0;
+  font-size: 23px;
+  font-weight: 700;
+  letter-spacing: -0.055em;
+}
+button,
+select {
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+button {
+  min-height: 36px;
+  padding: 0 13px;
+  gap: 7px;
+  justify-content: center;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  font-weight: 500;
+  white-space: nowrap;
+}
+button:hover {
+  background: var(--soft);
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+button svg,
+.exercise-name svg {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+:focus-visible,
+.exercise-name:has(:focus-visible) {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+.choice,
+nav,
+aside {
+  width: fit-content;
+  padding: 3px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  background: white;
+  gap: 2px;
+}
+.choice {
+  background: var(--soft);
+  box-shadow: none;
+}
+.choice button,
+nav button {
+  color: var(--muted);
+  min-height: 32px;
+  font-size: 13px;
+}
+.choice button:hover {
+  color: var(--ink);
+}
+.choice button[aria-pressed='true'] {
+  color: var(--ink);
+  background: white;
+  box-shadow: 0 1px 4px #0002;
+}
+#open,
+#play,
+#videoButton,
+form button,
+nav button[aria-pressed='true'],
+aside button[aria-pressed='true'] {
+  color: white;
+  background: var(--ink);
+}
+#open {
+  min-height: 40px;
+  padding: 0 16px;
+}
+#open:hover,
+#play:hover,
+#videoButton:hover,
+form button:hover {
+  background: #383838;
+}
+
+main {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: white;
+  box-shadow:
+    0 8px 28px #00000005,
+    var(--shadow);
+}
+#stage {
+  position: relative;
+  background: linear-gradient(180deg, white 42%, #f7f7f7);
+}
+canvas {
+  display: block;
+  width: 100%;
+  height: clamp(360px, calc(100svh - 322px), 780px);
+  cursor: grab;
+  touch-action: none;
+  outline-offset: -3px;
+}
+canvas:active {
+  cursor: grabbing;
+}
+.title {
+  position: absolute;
+  top: 28px;
+  left: 30px;
+}
+#gear {
+  font:
+    500 11px ui-monospace,
+    monospace;
+  color: var(--muted);
+  letter-spacing: 0.08em;
+}
+.picker {
+  gap: 6px;
+  margin-top: 6px;
+  display: grid;
+  grid-template-columns: 34px 34px auto;
+  align-items: center;
+}
+.exercise-name {
+  position: relative;
+  grid-column: 1 / -1;
+  grid-row: 1;
+  width: fit-content;
+  gap: 8px;
+  margin-bottom: 8px;
+  border-radius: 5px;
+  font-weight: 600;
+  font-size: clamp(24px, 2.2vw, 30px);
+  letter-spacing: -0.045em;
+  line-height: 1.18;
+}
+.exercise-name svg {
+  color: var(--muted);
+}
+.exercise-name:hover svg {
+  color: var(--ink);
+}
+#exercise {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  opacity: 0;
+  font-size: 16px;
+}
+.picker button,
+#speed,
+#save,
+#jsonButton,
+#modelButton,
+#depth {
+  border: 1px solid var(--line);
+  background: white;
+  box-shadow: var(--shadow);
+}
+.picker button {
+  min-height: 33px;
+  padding: 0;
+}
+.picker button:hover,
+#speed:hover,
+#save:hover,
+#jsonButton:hover,
+#modelButton:hover {
+  background: var(--soft);
+}
+aside {
+  display: grid;
+  position: absolute;
+  right: 24px;
+  top: 24px;
+}
+aside button {
+  width: 36px;
+  padding: 0;
+}
+aside svg {
+  width: 19px;
+  height: 19px;
+}
+nav {
+  margin: 2px auto 0;
+}
+nav button {
+  min-width: 58px;
+}
+.hint {
+  padding: 12px 0 18px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--muted);
+}
+.player {
+  gap: 20px;
+  border-top: 1px solid var(--line);
+  padding: 17px 24px;
+}
+#play {
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  flex-shrink: 0;
+}
+#play svg {
+  fill: currentColor;
+  stroke: none;
+  width: 19px;
+  height: 19px;
+}
+input[type='range'] {
+  appearance: none;
+  min-width: 0;
+  flex: 1;
+  height: 32px;
+  margin: 0;
+  cursor: pointer;
+  background: linear-gradient(
+      to right,
+      var(--ink) var(--progress, 0%),
+      var(--line) 0
+    )
+    center / 100% 4px no-repeat;
+}
+input[type='range']::-webkit-slider-thumb {
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--ink);
+}
+input[type='range']::-moz-range-thumb {
+  border: 0;
+  background: var(--ink);
+}
+output,
+#speed {
+  font-variant-numeric: tabular-nums;
+}
+output {
+  white-space: nowrap;
+}
+#speed {
+  width: 64px;
+}
+footer {
+  justify-content: space-between;
+  padding: 10px 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+footer button {
+  padding: 0 4px;
+}
+footer button svg {
+  width: 15px;
+}
+#tools,
+.actions {
+  gap: 10px;
+  flex-wrap: wrap;
+}
+#tools {
+  margin-bottom: 14px;
+  font-size: 13px;
+}
+#summary {
+  flex: 1;
+  min-width: 200px;
+}
+#depth {
+  padding: 7px;
+  border-radius: 8px;
+  margin-left: 4px;
+}
+dialog {
+  width: min(92%, 450px);
+  max-height: 90svh;
+  overflow: auto;
+  padding: 26px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  color: inherit;
+  line-height: 1.55;
+  box-shadow: 0 12px 50px #0002;
+}
+dialog::backdrop {
+  background: #0005;
+}
+dialog h2 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+dialog p {
+  color: #494949;
+}
+dialog a {
+  color: var(--ink);
+}
+dialog details {
+  margin: 16px 0;
+}
+dialog summary {
+  cursor: pointer;
+  font-weight: 500;
+}
+dialog button {
+  margin-top: 4px;
+}
+#modelName {
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+#progress {
+  font-weight: 500;
+}
+#cancel,
+form button {
+  margin-left: auto;
+}
+
+@media (max-width: 1000px) {
+  #stage {
+    padding-top: 96px;
+  }
+  .title {
+    left: 20px;
+    top: 20px;
+  }
+  .picker {
+    display: flex;
+  }
+  .exercise-name {
+    order: -1;
+    margin: 0 10px 0 0;
+  }
+  .picker button {
+    width: 34px;
+  }
+  aside {
+    display: flex;
+    top: 28px;
+    right: 20px;
+  }
+  canvas {
+    height: clamp(340px, calc(100svh - 418px), 680px);
+  }
+}
+
+@media (max-width: 700px) {
+  body {
+    width: calc(100% - 24px);
+  }
+  header {
+    gap: 8px;
+    padding: 14px 0;
+    flex-wrap: wrap;
+  }
+  h1 {
+    font-size: 19px;
+  }
+  .choice button {
+    padding: 0;
+    width: 34px;
+    font-size: 0;
+    gap: 0;
+  }
+  #open {
+    padding: 0 10px;
+    min-height: 38px;
+    font-size: 13px;
+  }
+  #stage {
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+  }
+  .title {
+    position: static;
+    order: -1;
+    padding: 16px 14px 0;
+  }
+  .picker {
+    justify-content: space-between;
+  }
+  .picker button {
+    flex-shrink: 0;
+    min-height: 34px;
+  }
+  .exercise-name {
+    margin-right: auto;
+    font-size: clamp(18px, 5.2vw, 23px);
+    gap: 4px;
+  }
+  aside {
+    position: static;
+    margin: 0 auto 10px;
+    box-shadow: none;
+  }
+  aside button {
+    min-height: 33px;
+    width: 45px;
+  }
+  canvas {
+    height: clamp(270px, calc(100svh - 420px), 520px);
+  }
+  nav button {
+    min-width: 0;
+    padding: 0 12px;
+  }
+  .hint {
+    padding: 8px 0 12px;
+  }
+  .player {
+    gap: 10px;
+    padding: 12px;
+  }
+  #play {
+    width: 38px;
+    height: 38px;
+  }
+  output,
+  #speed {
+    font-size: 12px;
+  }
+  #speed {
+    width: 49px;
+    min-height: 33px;
+  }
+  #summary {
+    flex-basis: 100%;
+    order: 1;
+  }
+  footer {
+    font-size: 11px;
+    padding: 5px 0;
+  }
+  dialog {
+    padding: 18px;
+  }
+  .actions button {
+    padding: 0 10px;
+  }
+}
+@media (max-width: 385px) {
+  header {
+    gap: 4px;
+  }
+  h1 {
+    font-size: 17px;
+  }
+  #open {
+    font-size: 12px;
+    padding: 0 6px;
+  }
+  #open svg {
+    display: none;
+  }
+  .choice button {
+    width: 28px;
+  }
+  .exercise-name {
+    font-size: 16px;
+  }
+  footer button svg {
+    display: none;
+  }
+}

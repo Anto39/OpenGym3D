@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>OpenGym3D · 3D exercise viewer</title>
+    <style>
+      /*CSS*/
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>OpenGym3D</h1>
+      <div class="choice" role="group" aria-label="Display mode">
+        <button id="solid" title="Solid">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 2 3 7v10l9 5 9-5V7L12 2Zm-9 5 9 5 9-5m-9 5v10" />
+          </svg>
+          Solid
+        </button>
+        <button id="joints" title="Joints">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="4" r="2" />
+            <path d="M4 8h16m-8 0v6m-5 7 5-7 5 7" />
+          </svg>
+          Joints
+        </button>
+      </div>
+      <button id="open">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            d="M12 15V3m-5 5 5-5 5 5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"
+          />
+        </svg>
+        Import squat
+      </button>
+    </header>
+    <div id="tools" hidden>
+      <span id="summary" role="status"></span>
+      <label id="adjust">
+        Depth
+        <select id="depth" aria-label="Squat depth adjustment"></select>
+      </label>
+      <button id="save">Export JSON</button>
+    </div>
+    <main>
+      <section id="stage">
+        <canvas
+          aria-label="3D exercise. Drag or use the arrow keys to rotate. Press Space to play or pause."
+          tabindex="0"
+        ></canvas>
+        <div class="title">
+          <small id="gear"></small>
+          <div class="picker">
+            <button id="prev" aria-label="Previous exercise">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m15 6-6 6 6 6" />
+              </svg>
+            </button>
+            <div class="exercise-name">
+              <span id="name" aria-hidden="true"></span>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+              <select id="exercise" aria-label="Choose an exercise"></select>
+            </div>
+            <button id="next" aria-label="Next exercise">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m9 6 6 6-6 6" />
+              </svg>
+            </button>
+          </div>
+        </div>
+        <aside>
+          <button id="spin" aria-label="Auto-rotate" title="Auto-rotate">
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M9 6C4 6 1 9 1 12s5 6 11 6 11-3 11-6c0-2-2-4-5-5M6 3l4 3-3 4"
+              />
+            </svg>
+          </button>
+          <button id="plus" aria-label="Zoom in">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 12h14M12 5v14" />
+            </svg>
+          </button>
+          <button id="minus" aria-label="Zoom out">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 12h14" />
+            </svg>
+          </button>
+          <button id="reset" aria-label="Reset view" title="Reset view">
+            <svg viewBox="0 0 24 24">
+              <path d="M3 9V4h5m8 0h5v5M3 15v5h5m8 0h5v-5" />
+              <circle cx="12" cy="12" r="3" />
+            </svg>
+          </button>
+        </aside>
+
+        <nav aria-label="Camera angle">
+          <button data-angle="0">Front</button>
+          <button data-angle="-45">45°</button>
+          <button data-angle="-90">Side</button>
+          <button data-angle="180">Back</button>
+        </nav>
+        <div class="hint">Drag to rotate · Pinch or scroll to zoom</div>
+      </section>
+      <div class="player">
+        <button id="play" aria-label="Play">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path id="playIcon" d="M6 3L21 12 6 21z" />
+            <path id="pauseIcon" d="M5 4h5v16H5zm9 0h5v16h-5z" />
+          </svg>
+        </button>
+        <input
+          type="range"
+          min="0"
+          max="1000"
+          value="0"
+          aria-label="Exercise timeline"
+        />
+        <output>0.0 / 4 s</output>
+        <button id="speed" title="Playback speed">1×</button>
+      </div>
+    </main>
+    <footer>
+      <span>Illustrative movement only</span>
+      <button id="info">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="9" />
+          <path d="M9.5 9a2.5 2.5 0 1 1 4 2c-1 .8-1.5 1-1.5 2.5M12 17h.01" />
+        </svg>
+        Help and licenses
+      </button>
+    </footer>
+    <dialog id="help" aria-labelledby="help-title">
+      <h2 id="help-title">Viewer controls</h2>
+      <p>
+        Drag to rotate the camera, even when paused. Pinch, scroll or use the +
+        and − buttons to zoom.
+      </p>
+      <p>
+        With the scene in focus, use the arrow keys to rotate and press Space to
+        play or pause. Drag the timeline to inspect a single pose.
+      </p>
+      <h3>Licenses</h3>
+      <p>
+        The MIT License covers OpenGym3D’s code and geometry. Three.js also uses
+        MIT. Video analysis uses MediaPipe (Apache 2.0). The Geist font uses the
+        SIL Open Font License 1.1. Full notices are included in the HTML source
+        and the repository.
+      </p>
+      <form method="dialog"><button>Close</button></form>
+    </dialog>
+    <dialog id="importer" aria-labelledby="import-title">
+      <h2 id="import-title">Import a squat</h2>
+      <p>
+        Choose a 1–60 second clip of one person filmed from the side or at an
+        angle. Keep the camera still and both feet in view. Start and finish
+        standing.
+      </p>
+      <p>
+        Your video stays on this device. Analysis can take a few minutes and
+        requires a 9.4 MB model from Google. The viewer estimates squat depth,
+        keeps the feet planted and simulates arm positions.
+      </p>
+      <label>
+        <input id="loaded" type="checkbox" checked />
+        Add a simulated barbell
+      </label>
+      <details>
+        <summary>Offline options</summary>
+        <p>
+          Download the
+          <a id="model-link" target="_blank" rel="noreferrer">
+            pose model (.task)
+          </a>
+          in advance, then select it here before choosing a video.
+        </p>
+        <button id="modelButton">Choose model</button>
+        <input hidden type="file" id="weights" accept=".task" />
+        <span id="modelName" role="status"></span>
+      </details>
+      <div class="actions">
+        <button id="videoButton">Choose video</button>
+        <button id="jsonButton">Open JSON</button>
+      </div>
+      <input hidden id="file" type="file" accept="video/*" />
+      <input hidden id="json" type="file" accept=".json" />
+      <p id="progress" role="status"></p>
+      <button id="cancel">Close</button>
+    </dialog>
+    <!--LICENSES-->
+    <!--ENGINE-->
+    <!--DEMO-->
+    <script>
+      /*JS*/
+    </script>
+  </body>
+</html>
