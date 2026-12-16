@@ -13,7 +13,7 @@ function embedRuntime(id, extension) {
 }
 
 const bundle = await build({
-  entryPoints: ['src/main.js'],
+  entryPoints: ['demo/main.js'],
   bundle: true,
   minify: true,
   write: false,
@@ -22,17 +22,17 @@ const bundle = await build({
 
 const fontDir = 'node_modules/@fontsource-variable/geist'
 const font = readFileSync(`${fontDir}/files/geist-latin-wght-normal.woff2`)
-const css = read('src/style.css').replace(
+const css = read('demo/style.css').replace(
   'geist.woff2',
   `data:font/woff2;base64,${font.toString('base64')}`,
 )
 const notices = [
   'LICENSE',
-  'THIRD-PARTY.txt',
-  'Apache-2.0.txt',
+  'licenses/THIRD-PARTY.txt',
+  'licenses/Apache-2.0.txt',
   `${fontDir}/LICENSE`,
 ].map(read)
-const html = read('src/index.html')
+const html = read('demo/template.html')
   .replace(
     '<!--ENGINE-->',
     () => embedRuntime('mp-loader', 'js') + embedRuntime('mp-wasm', 'wasm'),
@@ -41,4 +41,4 @@ const html = read('src/index.html')
   .replace('/*JS*/', () => bundle.outputFiles[0].text)
   .replace('<!--LICENSES-->', () => `<!--\n${notices.join('\n')}\n-->`)
 
-writeFileSync('index.html', html)
+writeFileSync('demo/index.html', html)

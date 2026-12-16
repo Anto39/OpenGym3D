@@ -4,24 +4,22 @@
   "license": "MIT",
   "type": "module",
   "scripts": {
-    "build": "node build.js",
+    "build": "node scripts/build.js",
     "test": "node --test"
   },
   "dependencies": {
-    "@mediapipe/tasks-vision": "0.10.22-rc.20250304",
     "three": "0.187.0"
   },
   "devDependencies": {
     "@fontsource-variable/geist": "5.3.1",
+    "@mediapipe/tasks-vision": "0.10.22-rc.20250304",
     "esbuild": "0.28.2"
   },
   "exports": "./src/index.js",
-  "description": "A library of reusable 3D fitness movements with an offline Three.js viewer",
+  "description": "Reusable 3D fitness movements and joint positions for JavaScript apps",
   "files": [
     "src",
-    "index.html",
-    "THIRD-PARTY.txt",
-    "examples",
-    "Apache-2.0.txt"
-  ]
+    "licenses"
+  ],
+  "repository": "github:Anto39/OpenGym3D"
 }

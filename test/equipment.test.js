@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import { OrthographicCamera, Scene } from 'three'
 import { exercises, mannequin } from '../src/index.js'
-import { positionCamera } from '../src/scene.js'
+import { positionCamera } from '../demo/scene.js'
 
 test('Dumbbells follow the exercise when display labels change', () => {
   const model = mannequin(new Scene())

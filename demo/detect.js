@@ -1,5 +1,5 @@
 import { PoseLandmarker } from '@mediapipe/tasks-vision'
-import { measure, makeTrack } from './capture.js'
+import { measure, makeTrack } from '../src/index.js'
 
 export const modelURL =
   'https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_full/float16/1/pose_landmarker_full.task'
