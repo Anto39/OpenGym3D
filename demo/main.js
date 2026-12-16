@@ -1,8 +1,6 @@
 import { convert, modelURL } from './detect.js'
-import { validateTrack, repetitions } from './capture.js'
-import { exercises } from './exercises.js'
 import * as T from 'three'
-import { mannequin } from './model.js'
+import { exercises, mannequin, repetitions, validateTrack } from '../src/index.js'
 import { createScene, positionCamera } from './scene.js'
 
 const $ = (selector) => document.querySelector(selector)
@@ -309,8 +307,4 @@ $('#save').onclick = () => {
   link.download = 'squat-opengym3d.json'
   link.click()
   setTimeout(() => URL.revokeObjectURL(url), 2000)
-}
-if ($('#demo')) {
-  addTrack(JSON.parse($('#demo').textContent))
-  setView(132, 13)
 }

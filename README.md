@@ -4,7 +4,7 @@ OpenGym3D is an open-source library of reusable 3D fitness movements developed b
 
 The library currently includes 10 movements. Each has a stable ID and uses the same JavaScript API. You can sample joint positions at any point in a repetition or explore the movement in the [offline viewer](#try-the-viewer).
 
-![A geometric mannequin performing a barbell squat in the 3D viewer](preview.png)
+![A geometric mannequin performing a barbell squat in the 3D viewer](docs/preview.png)
 
 ## Movement catalog
 
@@ -23,7 +23,9 @@ The library currently includes 10 movements. Each has a stable ID and uses the s
 
 ## Use a movement in your app
 
-Run `npm install ../OpenGym3D` from your project, adjusting the path to your local checkout. The second argument to `pose()` is the fraction of a movement cycle. At `0.5`, the mannequin is at the bottom of a back squat.
+Run `npm install ../OpenGym3D` from your project, adjusting the path to your local checkout. The npm package includes the movement library and depends only on Three.js. The [offline viewer](#try-the-viewer) is available separately in the repository.
+
+The second argument to `pose()` is the fraction of a movement cycle. At `0.5`, the mannequin is at the bottom of a back squat.
 
 ```js
 import { angleAt, pose } from 'opengym3d'
@@ -58,7 +60,7 @@ These animations illustrate generic movements. The tests check geometric propert
 
 ## Try the viewer
 
-Download the repository using **Code → Download ZIP**, extract it, and open [index.html](index.html) in a browser with WebGL 2 support. The built-in exercises and saved motion tracks work offline. Video analysis also needs a pose model, which you can download in advance.
+Download the repository using **Code → Download ZIP**, extract it, and open [demo/index.html](demo/index.html) in a browser with WebGL 2 support. The built-in exercises and saved motion tracks work offline. Video analysis also needs a pose model, which you can download in advance.
 
 To inspect the bottom of a squat, try the following steps.
 
@@ -66,7 +68,7 @@ To inspect the bottom of a squat, try the following steps.
 2. Switch from **Solid** to **Joints** to see the hips, knees and ankles. Drag to rotate the camera. Pinch or scroll to zoom.
 3. Compare **Front** and **Side**, then set the speed to **0.5×** or **0.25×** and press Play to watch the ascent.
 
-For keyboard controls, press Tab until the scene has focus. Use the arrow keys to rotate and Space to pause or resume. To open a specific exercise, append its ID to the viewer URL, for example `index.html?exercise=rdl`.
+For keyboard controls, press Tab until the scene has focus. Use the arrow keys to rotate and Space to pause or resume. To open a specific exercise, append its ID to the viewer URL, for example `demo/index.html?exercise=rdl`.
 
 ## Convert a squat video to an interactive 3D movement
 
@@ -86,7 +88,7 @@ The viewer verifies the model with SHA-256. Video analysis requires WebAssembly 
 
 ### What the viewer estimates
 
-[MediaPipe](src/detect.js) samples about 15 poses per second. The [tracking code](src/capture.js) filters unreliable landmarks, interpolates short gaps and smooths hip drop, trunk inclination and knee spacing. During playback, centered smoothing uses a wider time window for torso lean and knee spacing than for hip drop to reduce sudden changes near the bottom. The viewer counts complete descent and return cycles and reports how many samples passed visibility checks. High coverage does not establish joint accuracy.
+[MediaPipe](demo/detect.js) samples about 15 poses per second. The [tracking code](src/capture.js) filters unreliable landmarks, interpolates short gaps and smooths hip drop, trunk inclination and knee spacing. During playback, centered smoothing uses a wider time window for torso lean and knee spacing than for hip drop to reduce sudden changes near the bottom. The viewer counts complete descent and return cycles and reports how many samples passed visibility checks. High coverage does not establish joint accuracy.
 
 Only squat conversion is supported. The mannequin uses fixed limb lengths, planted feet and symmetric legs. Arm positions and the bar are simulated. A single view cannot reliably recover depth, asymmetry or the bar path. Compare the replay against the footage before using it as an exercise example.
 
@@ -134,7 +136,7 @@ npm run build
 npm test
 ```
 
-Edit the files in [src](src/). The build uses esbuild to regenerate the standalone `index.html` at the project root.
+The movement library lives in [src/](src/). The [offline viewer](demo/) uses the same public API as other apps. Edit its JavaScript, CSS or [HTML template](demo/template.html), then run `npm run build` to regenerate `demo/index.html`.
 
 ## Add a movement
 
@@ -147,4 +149,4 @@ Include a mannequin preview and any known limitations in your pull request. Keep
 
 ## License
 
-The [MIT License](LICENSE) covers the project code and procedural geometry, including commercial use. Keep the copyright and license notices when redistributing the software. [Three.js](THIRD-PARTY.txt) is also MIT-licensed. The bundled MediaPipe runtime is distributed under the [Apache License 2.0](Apache-2.0.txt). The model weights are downloaded separately. The viewer embeds Geist under the SIL Open Font License 1.1. See [third-party notices](THIRD-PARTY.txt).
+The [MIT License](LICENSE) covers the project code and procedural geometry, including commercial use. Keep the copyright and license notices when redistributing the software. [Three.js](licenses/THIRD-PARTY.txt) is also MIT-licensed. The bundled MediaPipe runtime is distributed under the [Apache License 2.0](licenses/Apache-2.0.txt). The model weights are downloaded separately. The viewer embeds Geist under the SIL Open Font License 1.1. See [third-party notices](licenses/THIRD-PARTY.txt).

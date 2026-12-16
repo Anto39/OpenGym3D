@@ -3,15 +3,15 @@ import { readFileSync } from 'node:fs'
 import test from 'node:test'
 import { gunzipSync } from 'node:zlib'
 
-const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8')
+const html = readFileSync(new URL('../demo/index.html', import.meta.url), 'utf8')
 
 test('The standalone viewer includes the full license notices', () => {
   const notices = html.match(/<!--\n([\s\S]*?)-->/)
   assert.ok(notices, 'Missing license block')
   for (const file of [
     'LICENSE',
-    'THIRD-PARTY.txt',
-    'Apache-2.0.txt',
+    'licenses/THIRD-PARTY.txt',
+    'licenses/Apache-2.0.txt',
     'node_modules/@fontsource-variable/geist/LICENSE',
   ]) {
     const notice = readFileSync(new URL(`../${file}`, import.meta.url), 'utf8')

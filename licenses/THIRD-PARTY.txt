@@ -28,4 +28,4 @@ separately when converting a video, or selected locally by the user.
 
 Geist (Latin variable font), bundled in the standalone viewer.
 https://github.com/vercel/geist-font
-SIL Open Font License 1.1. The full license is embedded in index.html.
+SIL Open Font License 1.1. The full license is embedded in demo/index.html.
